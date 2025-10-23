@@ -12,14 +12,29 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.Button
+import androidx.compose.material.Card
 import androidx.compose.material.MaterialTheme
 import androidx.compose.material.Surface
 import androidx.compose.material.Text
+import androidx.compose.material.TextField
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
+import coil.compose.rememberAsyncImagePainter
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import com.example.docxgenerator.lib.AndroidDocBuilder
@@ -64,9 +79,33 @@ class MainActivity : ComponentActivity() {
 
         val timeStamp: String = SimpleDateFormat("yyyyMMdd_HHmmss", Locale("fr")).format(Date())
 
-        var fullPathToFile =
-            Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOCUMENTS).toString() + "/${timeStamp}_doc.docx"
         setContent {
+            var userText by rememberSaveable { mutableStateOf("") }
+            val selectedImages = remember { mutableStateListOf<Uri>() }
+            
+            val saveFileLauncher = rememberLauncherForActivityResult(
+                ActivityResultContracts.CreateDocument("application/vnd.openxmlformats-officedocument.wordprocessingml.document")
+            ) { uri ->
+                uri?.let {
+                    // Generate document to temp file first
+                    val tempFile = File(cacheDir, "temp_doc.docx")
+                    doc.generateDocx(tempFile.absolutePath)
+                    
+                    // Copy temp file to selected location
+                    contentResolver.openOutputStream(uri)?.use { outputStream ->
+                        tempFile.inputStream().use { inputStream ->
+                            inputStream.copyTo(outputStream)
+                        }
+                    }
+                    
+                    // Clean up temp file
+                    tempFile.delete()
+                    
+                    // Open the saved file
+                    openFile(uri)
+                }
+            }
+            
             DocxGeneratorTheme {
                 Surface(
                     modifier = Modifier.fillMaxSize(),
@@ -77,25 +116,51 @@ class MainActivity : ComponentActivity() {
                             .fillMaxSize()
                             .padding(20.dp)
                     ) {
-                        Text(
-                            text = longText,
+                        TextField(
+                            value = userText,
+                            onValueChange = { userText = it },
+                            placeholder = { Text("Type your content here...") },
+                            singleLine = false,
+                            maxLines = 8,
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .fillMaxHeight(0.2F)
+                                .fillMaxHeight(0.3F)
                         )
-                        Button(
-                            onClick = {
-                                      doc.addText(longText);
-                            },
-                            modifier = Modifier
-                                .align(alignment = Alignment.CenterHorizontally)
-                                .padding(top = 20.dp)
-                        ) {
-                            Text(text = "Add Text")
-                        }
                         val galleryLauncher = rememberLauncherForActivityResult(
                             ActivityResultContracts.GetContent()) {
-                            doc.addImage(FileUtils().getPath(this@MainActivity, it)!!, 100, 100)
+                            it?.let { uri ->
+                                selectedImages.add(uri)
+                            }
+                        }
+                        
+                        // Display selected images
+                        if (selectedImages.isNotEmpty()) {
+                            Text(
+                                text = "Selected Images (${selectedImages.size})",
+                                style = MaterialTheme.typography.subtitle2,
+                                modifier = Modifier.padding(top = 16.dp, bottom = 8.dp)
+                            )
+                            LazyRow(
+                                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .height(120.dp)
+                            ) {
+                                items(selectedImages) { imageUri ->
+                                    Card(
+                                        modifier = Modifier
+                                            .width(120.dp)
+                                            .height(120.dp)
+                                    ) {
+                                        Image(
+                                            painter = rememberAsyncImagePainter(imageUri),
+                                            contentDescription = "Selected image",
+                                            contentScale = ContentScale.Crop,
+                                            modifier = Modifier.fillMaxSize()
+                                        )
+                                    }
+                                }
+                            }
                         }
                         Button(
                             onClick = {
@@ -110,8 +175,16 @@ class MainActivity : ComponentActivity() {
 
                         Button(
                             onClick = {
-                                doc.generateDocx(fullPathToFile);
-                                openFile(fullPathToFile);
+                                if (userText.isNotBlank()) {
+                                    doc.addText(userText)
+                                }
+                                // Add all selected images to document
+                                selectedImages.forEach { imageUri ->
+                                    FileUtils().getPath(this@MainActivity, imageUri)?.let { path ->
+                                        doc.addImage(path, 400, 300)
+                                    }
+                                }
+                                saveFileLauncher.launch("${timeStamp}_doc.docx")
                             },
                             modifier = Modifier
                                 .fillMaxWidth()
@@ -128,15 +201,10 @@ class MainActivity : ComponentActivity() {
         }
     }
 
-    fun openFile(fileName: String) {
-        val file = File(fileName)
-        val uri: Uri = if (Build.VERSION.SDK_INT < 24) {
-            Uri.fromFile(file)
-        } else {
-            Uri.parse(file.path) // My work-around for SDKs up to 29.
-        }
+    fun openFile(uri: Uri) {
         val viewFile = Intent(Intent.ACTION_VIEW)
         viewFile.setDataAndType(uri, "application/vnd.openxmlformats-officedocument.wordprocessingml.document")
+        viewFile.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
         startActivity(viewFile)
     }
 
@@ -169,4 +237,3 @@ class MainActivity : ComponentActivity() {
         }
     }
 }
-const val longText = "Arriving at Changi airport, and after going through the immigration, I went straight to the Jewel Changi, seeing one of the iconic sites you usually would come across whenever you see anything talking about the best airports in the World. All this time, I was enjoying the free wifi so I could immediately update the status :)."
