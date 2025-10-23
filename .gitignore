@@ -1,15 +1,35 @@
+# Android Studio / IntelliJ
 *.iml
 .gradle
-/local.properties
-/.idea/caches
-/.idea/libraries
-/.idea/modules.xml
-/.idea/workspace.xml
-/.idea/navEditor.xml
-/.idea/assetWizardSettings.xml
+.idea/
+*.iws
+*.ipr
 .DS_Store
+
+# Local configuration
+/local.properties
+
+# Build outputs
 /build
+/app/build
 /captures
 .externalNativeBuild
 .cxx
-local.properties
+
+# Rust build artifacts
+/docx_lib/target/
+/docx_lib/Cargo.lock
+
+# Compiled native libraries (generated during build)
+/app/src/main/libs/
+
+# Gradle files (except wrapper)
+/.gradle/
+/.kotlin/
+
+# Log files
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
