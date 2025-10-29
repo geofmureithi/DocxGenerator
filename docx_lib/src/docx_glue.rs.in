@@ -7,15 +7,17 @@ foreign_class!(
 	}
 );
 foreign_class!(
-	# [doc = " A simple android doc builder"]
 	class AndroidDocBuilder {
 		self_type AndroidDocBuilder;
 		constructor AndroidDocBuilder::new()->AndroidDocBuilder;
-		# [doc = " Add a text to the doc"]
-		fn AndroidDocBuilder::add_text(& mut self , text : & str); alias addText;
-		# [doc = " Add Image to the doc"]
-		fn AndroidDocBuilder::add_image(& mut self , file : & str , width : u32 , height : u32); alias addImage;
-		# [doc = " Export the file"]
-		fn AndroidDocBuilder::generate_docx(& mut self , file_name : & str); alias generateDocx;
+		fn AndroidDocBuilder::add_text(& mut self , text : & str)->bool; alias addText;
+		fn AndroidDocBuilder::add_formatted_text(& mut self , text : & str , bold : bool , italic : bool , _underline : bool , font_size : u32 , color : & str)->bool; alias addFormattedText;
+		fn AndroidDocBuilder::add_paragraph_with_alignment(& mut self , text : & str , alignment : & str)->bool; alias addParagraphWithAlignment;
+		fn AndroidDocBuilder::add_bullet_item(& mut self , text : & str)->bool; alias addBulletItem;
+		fn AndroidDocBuilder::add_numbered_item(& mut self , text : & str)->bool; alias addNumberedItem;
+		fn AndroidDocBuilder::add_table(& mut self , rows : u32 , cols : u32)->bool; alias addTable;
+		fn AndroidDocBuilder::add_custom_table(& mut self , data : & str)->bool; alias addCustomTable;
+		fn AndroidDocBuilder::add_image(& mut self , file : & str , width : u32 , height : u32)->bool; alias addImage;
+		fn AndroidDocBuilder::generate_docx(& mut self , file_name : & str)->bool; alias generateDocx;
 	}
 );

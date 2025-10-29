@@ -1,0 +1,123 @@
+   0.070039648s  INFO prepare_target{force=false package_id=docx_lib v0.1.0 (/home/ongera/projects/DocxGenerator/docx_lib) target="docx_lib"}: cargo::core::compiler::fingerprint: stale: changed "/home/ongera/projects/DocxGenerator/docx_lib/src"
+   0.070057435s  INFO prepare_target{force=false package_id=docx_lib v0.1.0 (/home/ongera/projects/DocxGenerator/docx_lib) target="docx_lib"}: cargo::core::compiler::fingerprint:           (vs) "/home/ongera/projects/DocxGenerator/docx_lib/target/debug/build/docx_lib-8412aaa2d17aeadd/output"
+   0.070060961s  INFO prepare_target{force=false package_id=docx_lib v0.1.0 (/home/ongera/projects/DocxGenerator/docx_lib) target="docx_lib"}: cargo::core::compiler::fingerprint:                FileTime { seconds: 1761778811, nanos: 361925653 } < FileTime { seconds: 1761780594, nanos: 580100335 }
+   0.070566560s  INFO prepare_target{force=false package_id=docx_lib v0.1.0 (/home/ongera/projects/DocxGenerator/docx_lib) target="docx_lib"}: cargo::core::compiler::fingerprint: fingerprint error for docx_lib v0.1.0 (/home/ongera/projects/DocxGenerator/docx_lib)/Check { test: false }/TargetInner { ..: lib_target("docx_lib", ["cdylib"], "/home/ongera/projects/DocxGenerator/docx_lib/src/lib.rs", Edition2021) }
+   0.070580859s  INFO prepare_target{force=false package_id=docx_lib v0.1.0 (/home/ongera/projects/DocxGenerator/docx_lib) target="docx_lib"}: cargo::core::compiler::fingerprint:     err: failed to read `/home/ongera/projects/DocxGenerator/docx_lib/target/debug/.fingerprint/docx_lib-50da42658fe7dbcb/lib-docx_lib`
+
+Caused by:
+    No such file or directory (os error 2)
+
+Stack backtrace:
+   0: cargo_util::paths::read_bytes
+   1: cargo_util::paths::read
+   2: cargo::core::compiler::fingerprint::_compare_old_fingerprint
+   3: cargo::core::compiler::fingerprint::prepare_target
+   4: cargo::core::compiler::compile
+   5: <cargo::core::compiler::build_runner::BuildRunner>::compile
+   6: cargo::ops::cargo_compile::compile_ws
+   7: cargo::ops::cargo_compile::compile_with_exec
+   8: cargo::ops::cargo_compile::compile
+   9: cargo::commands::check::exec
+  10: <cargo::cli::Exec>::exec
+  11: cargo::main
+  12: std::sys::backtrace::__rust_begin_short_backtrace::<fn(), ()>
+  13: std::rt::lang_start::<()>::{closure#0}
+  14: core::ops::function::impls::<impl core::ops::function::FnOnce<A> for &F>::call_once
+             at /rustc/29483883eed69d5fb4db01964cdf2af4d86e9cb2/library/core/src/ops/function.rs:284:21
+  15: std::panicking::catch_unwind::do_call
+             at /rustc/29483883eed69d5fb4db01964cdf2af4d86e9cb2/library/std/src/panicking.rs:589:40
+  16: std::panicking::catch_unwind
+             at /rustc/29483883eed69d5fb4db01964cdf2af4d86e9cb2/library/std/src/panicking.rs:552:19
+  17: std::panic::catch_unwind
+             at /rustc/29483883eed69d5fb4db01964cdf2af4d86e9cb2/library/std/src/panic.rs:359:14
+  18: std::rt::lang_start_internal::{{closure}}
+             at /rustc/29483883eed69d5fb4db01964cdf2af4d86e9cb2/library/std/src/rt.rs:175:24
+  19: std::panicking::catch_unwind::do_call
+             at /rustc/29483883eed69d5fb4db01964cdf2af4d86e9cb2/library/std/src/panicking.rs:589:40
+  20: std::panicking::catch_unwind
+             at /rustc/29483883eed69d5fb4db01964cdf2af4d86e9cb2/library/std/src/panicking.rs:552:19
+  21: std::panic::catch_unwind
+             at /rustc/29483883eed69d5fb4db01964cdf2af4d86e9cb2/library/std/src/panic.rs:359:14
+  22: std::rt::lang_start_internal
+             at /rustc/29483883eed69d5fb4db01964cdf2af4d86e9cb2/library/std/src/rt.rs:171:5
+  23: main
+  24: __libc_start_call_main
+             at ./csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+  25: __libc_start_main_impl
+             at ./csu/../csu/libc-start.c:360:3
+  26: <unknown>
+   0.136499125s  INFO prepare_target{force=false package_id=docx_lib v0.1.0 (/home/ongera/projects/DocxGenerator/docx_lib) target="build-script-build"}: cargo::core::compiler::fingerprint: fingerprint dirty for docx_lib v0.1.0 (/home/ongera/projects/DocxGenerator/docx_lib)/RunCustomBuild/TargetInner { ..: custom_build_target("build-script-build", "/home/ongera/projects/DocxGenerator/docx_lib/build.rs", Edition2021) }
+   0.136511825s  INFO prepare_target{force=false package_id=docx_lib v0.1.0 (/home/ongera/projects/DocxGenerator/docx_lib) target="build-script-build"}: cargo::core::compiler::fingerprint:     dirty: FsStatusOutdated(StaleItem(ChangedFile { reference: "/home/ongera/projects/DocxGenerator/docx_lib/target/debug/build/docx_lib-8412aaa2d17aeadd/output", reference_mtime: FileTime { seconds: 1761778811, nanos: 361925653 }, stale: "/home/ongera/projects/DocxGenerator/docx_lib/src", stale_mtime: FileTime { seconds: 1761780594, nanos: 580100335 } }))
+   0.137877569s  INFO prepare_target{force=false package_id=docx_lib v0.1.0 (/home/ongera/projects/DocxGenerator/docx_lib) target="docx_lib"}: cargo::core::compiler::fingerprint: fingerprint error for docx_lib v0.1.0 (/home/ongera/projects/DocxGenerator/docx_lib)/Check { test: true }/TargetInner { ..: lib_target("docx_lib", ["cdylib"], "/home/ongera/projects/DocxGenerator/docx_lib/src/lib.rs", Edition2021) }
+   0.137887844s  INFO prepare_target{force=false package_id=docx_lib v0.1.0 (/home/ongera/projects/DocxGenerator/docx_lib) target="docx_lib"}: cargo::core::compiler::fingerprint:     err: failed to read `/home/ongera/projects/DocxGenerator/docx_lib/target/debug/.fingerprint/docx_lib-b448bd0d51216cc9/test-lib-docx_lib`
+
+Caused by:
+    No such file or directory (os error 2)
+
+Stack backtrace:
+   0: cargo_util::paths::read_bytes
+   1: cargo_util::paths::read
+   2: cargo::core::compiler::fingerprint::_compare_old_fingerprint
+   3: cargo::core::compiler::fingerprint::prepare_target
+   4: cargo::core::compiler::compile
+   5: <cargo::core::compiler::build_runner::BuildRunner>::compile
+   6: cargo::ops::cargo_compile::compile_ws
+   7: cargo::ops::cargo_compile::compile_with_exec
+   8: cargo::ops::cargo_compile::compile
+   9: cargo::commands::check::exec
+  10: <cargo::cli::Exec>::exec
+  11: cargo::main
+  12: std::sys::backtrace::__rust_begin_short_backtrace::<fn(), ()>
+  13: std::rt::lang_start::<()>::{closure#0}
+  14: core::ops::function::impls::<impl core::ops::function::FnOnce<A> for &F>::call_once
+             at /rustc/29483883eed69d5fb4db01964cdf2af4d86e9cb2/library/core/src/ops/function.rs:284:21
+  15: std::panicking::catch_unwind::do_call
+             at /rustc/29483883eed69d5fb4db01964cdf2af4d86e9cb2/library/std/src/panicking.rs:589:40
+  16: std::panicking::catch_unwind
+             at /rustc/29483883eed69d5fb4db01964cdf2af4d86e9cb2/library/std/src/panicking.rs:552:19
+  17: std::panic::catch_unwind
+             at /rustc/29483883eed69d5fb4db01964cdf2af4d86e9cb2/library/std/src/panic.rs:359:14
+  18: std::rt::lang_start_internal::{{closure}}
+             at /rustc/29483883eed69d5fb4db01964cdf2af4d86e9cb2/library/std/src/rt.rs:175:24
+  19: std::panicking::catch_unwind::do_call
+             at /rustc/29483883eed69d5fb4db01964cdf2af4d86e9cb2/library/std/src/panicking.rs:589:40
+  20: std::panicking::catch_unwind
+             at /rustc/29483883eed69d5fb4db01964cdf2af4d86e9cb2/library/std/src/panicking.rs:552:19
+  21: std::panic::catch_unwind
+             at /rustc/29483883eed69d5fb4db01964cdf2af4d86e9cb2/library/std/src/panic.rs:359:14
+  22: std::rt::lang_start_internal
+             at /rustc/29483883eed69d5fb4db01964cdf2af4d86e9cb2/library/std/src/rt.rs:171:5
+  23: main
+  24: __libc_start_call_main
+             at ./csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+  25: __libc_start_main_impl
+             at ./csu/../csu/libc-start.c:360:3
+  26: <unknown>
+   Compiling docx_lib v0.1.0 (/home/ongera/projects/DocxGenerator/docx_lib)
+error: failed to run custom build command for `docx_lib v0.1.0 (/home/ongera/projects/DocxGenerator/docx_lib)`
+note: To improve backtraces for build dependencies, set the CARGO_PROFILE_DEV_BUILD_OVERRIDE_DEBUG=true environment variable to enable debug information generation.
+
+Caused by:
+  process didn't exit successfully: `/home/ongera/projects/DocxGenerator/docx_lib/target/debug/build/docx_lib-688cbc0c7c8936ad/build-script-build` (exit status: 101)
+  --- stdout
+  Total Time Taken To Generate File 6.689247ms
+
+  --- stderr
+  error in android bindings: src/docx_glue.rs.in
+  parsing of android bindings: src/docx_glue.rs.in failed
+  error: Do not know conversion from Java type to such rust type 'Vec < Vec < String > >'
+  		fn AndroidDocBuilder::add_custom_table(& mut self , data : Vec < Vec < String > >)->bool; alias addCustomTable;
+                                                               ^^^^^^^^^^^^^^^^^^^^^^
+
+  At android bindings: src/docx_glue.rs.in:14:61
+
+  thread 'main' panicked at /home/ongera/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/flapigen-0.6.1/src/error.rs:88:5:
+  explicit panic
+  stack backtrace:
+     0: std::panicking::begin_panic
+               at /rustc/29483883eed69d5fb4db01964cdf2af4d86e9cb2/library/std/src/panicking.rs:769:5
+     1: flapigen::error::panic_on_parse_error
+     2: flapigen::Generator::expand
+     3: build_script_build::main
+     4: core::ops::function::FnOnce::call_once
+  note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
