@@ -25,6 +25,7 @@ import androidx.core.content.ContextCompat
 import com.example.docxgenerator.lib.AndroidDocBuilder
 import com.example.docxgenerator.lib.RustLog
 import com.example.docxgenerator.ui.theme.DocxGeneratorTheme
+import com.example.docxgenerator.utils.FileUtils
 import java.io.File
 import java.text.SimpleDateFormat
 import java.util.*
