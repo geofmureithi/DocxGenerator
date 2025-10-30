@@ -13,10 +13,10 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.*
-import androidx.compose.material.Button
-import androidx.compose.material.MaterialTheme
-import androidx.compose.material.Surface
-import androidx.compose.material.Text
+import androidx.compose.material3.Button
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -70,7 +70,7 @@ class MainActivity : ComponentActivity() {
             DocxGeneratorTheme {
                 Surface(
                     modifier = Modifier.fillMaxSize(),
-                    color = MaterialTheme.colors.background
+                    color = MaterialTheme.colorScheme.background
                 ) {
                     Column(
                         modifier = Modifier
@@ -83,7 +83,7 @@ class MainActivity : ComponentActivity() {
                                 .fillMaxWidth()
                                 .fillMaxHeight(0.2F)
                         )
-                        Button(
+                        Button (
                             onClick = {
                                       doc.addText(longText);
                             },
@@ -94,8 +94,10 @@ class MainActivity : ComponentActivity() {
                             Text(text = "Add Text")
                         }
                         val galleryLauncher = rememberLauncherForActivityResult(
-                            ActivityResultContracts.GetContent()) {
-                            doc.addImage(FileUtils().getPath(this@MainActivity, it)!!, 100, 100)
+                            ActivityResultContracts.GetContent()) { uri: Uri? ->
+                            uri?.let {
+                                doc.addImage(FileUtils().getPath(this@MainActivity, it)!!, 100, 100)
+                            }
                         }
                         Button(
                             onClick = {
