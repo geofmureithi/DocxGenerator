@@ -104,39 +104,32 @@ def archTriplets = [
 
 archTriplets.each { arch, target ->
     project.ext.cargo_target_directory = rustBasePath + "/target"
-
-    // Get cargo path
-    def cargoPath = System.getenv("HOME") + "/.cargo/bin/cargo"
-
     // Build with cargo
     tasks.create(name: "cargo-build-${arch}", type: Exec, description: "Building core for ${arch}") {
         workingDir rustBasePath
-
-        // Set environment with PATH
-        environment "PATH", System.getenv("HOME") + "/.cargo/bin:" + System.getenv("PATH")
-
-        commandLine cargoPath, 'build', "--target=${target}", '--release'
+        commandLine 'cargo', 'build', "--target=${target}", '--release'
     }
-
-    // Rest of your tasks remain the same...
+    // Sync shared native dependencies
     tasks.create(name: "sync-rust-deps-${arch}", type: Sync, dependsOn: "cargo-build-${arch}") {
         from "${rustBasePath}/src/libs/${arch}"
         include "*.so"
         into "src/main/libs/${arch}"
     }
-
+    // Copy build libs into this app's libs directory
     tasks.create(name: "rust-deploy-${arch}", type: Copy, dependsOn: "sync-rust-deps-${arch}", description: "Copy rust libs for (${arch}) to jniLibs") {
         from "${project.ext.cargo_target_directory}/${target}/release"
         include "*.so"
         into "src/main/libs/${arch}"
     }
 
+    // Hook up tasks to execute before building java
     tasks.withType(JavaCompile) {
         compileTask -> compileTask.dependsOn "rust-deploy-${arch}"
     }
     preBuild.dependsOn "rust-deploy-${arch}"
 
-    tasks.create(name: "clean-${arch}", type: Delete, description: "Deleting built libs for ${arch}") {
+    // Hook up clean tasks
+    tasks.create(name: "clean-${arch}", type: Delete, description: "Deleting built libs for ${arch}", dependsOn: "cargo-output-dir-${arch}") {
         delete fileTree("${project.ext.cargo_target_directory}/${target}/release") {
             include '*.so'
         }
